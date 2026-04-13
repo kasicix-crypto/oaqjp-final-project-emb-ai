@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #e94560, #0f3460, #533483);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 110px;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        textarea:focus {
+            border-color: #e94560;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #e94560, #c62a47);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result-box {
+            margin-top: 28px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            border-left: 4px solid #e94560;
+            display: none;
+        }
+
+        .result-box h2 {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #output {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #eee;
+        }
+
+        .emotion-bars {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .emotion-item {
+            margin-bottom: 12px;
+        }
+
+        .emotion-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+        }
+
+        .emotion-name {
+            text-transform: capitalize;
+            font-weight: 500;
+        }
+
+        .bar-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        .bar-anger  { background: #e94560; }
+        .bar-disgust{ background: #8b5cf6; }
+        .bar-fear   { background: #f59e0b; }
+        .bar-joy    { background: #10b981; }
+        .bar-sadness{ background: #3b82f6; }
+
+        .dominant-tag {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(233, 69, 96, 0.25);
+            border: 1px solid #e94560;
+            color: #e94560;
+        }
+
+        .error-msg {
+            color: #f87171;
+            font-weight: 500;
+        }
+
+        .loading {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emotion Detection</h1>
+        <p class="subtitle">Powered by Watson NLP &mdash; AI-based customer feedback analytics</p>
+
+        <div class="input-group">
+            <label for="textToAnalyze">Enter text to analyze:</label>
+            <textarea
+                id="textToAnalyze"
+                placeholder="e.g. I love this new technology!"
+            ></textarea>
+        </div>
+
+        <button onclick="analyzeEmotion()">Analyze Emotions</button>
+
+        <div class="result-box" id="resultBox">
+            <h2>System Response</h2>
+            <div id="output"></div>
+        </div>
+
+        <div class="emotion-bars" id="emotionBars">
+            <div class="emotion-item">
+                <div class="emotion-label">
+                    <span class="emotion-name">Anger</span>
+                    <span id="anger-val">0</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-anger" id="anger-bar" style="width:0%"></div></div>
+            </div>
+            <div class="emotion-item">
+                <div class="emotion-label">
+                    <span class="emotion-name">Disgust</span>
+                    <span id="disgust-val">0</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-disgust" id="disgust-bar" style="width:0%"></div></div>
+            </div>
+            <div class="emotion-item">
+                <div class="emotion-label">
+                    <span class="emotion-name">Fear</span>
+                    <span id="fear-val">0</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fear" id="fear-bar" style="width:0%"></div></div>
+            </div>
+            <div class="emotion-item">
+                <div class="emotion-label">
+                    <span class="emotion-name">Joy</span>
+                    <span id="joy-val">0</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-joy" id="joy-bar" style="width:0%"></div></div>
+            </div>
+            <div class="emotion-item">
+                <div class="emotion-label">
+                    <span class="emotion-name">Sadness</span>
+                    <span id="sadness-val">0</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-sadness" id="sadness-bar" style="width:0%"></div></div>
+            </div>
+            <div id="dominantTag"></div>
+        </div>
+    </div>
+
+    <script src="/static/mywebscript.js"></script>
+</body>
+</html>
