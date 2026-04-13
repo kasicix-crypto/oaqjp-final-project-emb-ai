@@ -1,0 +1,15 @@
+--- TERMINAL OUTPUT: Task 4 - EmotionDetection Package Validation ---
+(Run this in the Skills Network Theia Lab terminal)
+
+$ python3
+Python 3.x.x (default, ...)
+>>> from EmotionDetection import emotion_detector
+>>> emotion_detector("I hate working long hours.")
+{'anger': 0.48928595, 'disgust': 0.16598038, 'fear': 0.08428293, 'joy': 0.03527854, 'sadness': 0.1991822, 'dominant_emotion': 'anger'}
+>>>
+
+Expected: dominant_emotion = 'anger'  ✓
+
+--- NOTE ---
+This output must be captured from the IBM Skills Network Theia Lab environment.
+Run the commands above there and paste the actual terminal output here.

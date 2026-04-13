@@ -1,0 +1,15 @@
+--- TERMINAL OUTPUT: Task 3 - Formatted Output Test ---
+(Run this in the Skills Network Theia Lab terminal)
+
+$ python3
+Python 3.x.x (default, ...)
+>>> from EmotionDetection import emotion_detector
+>>> emotion_detector("I am so happy I am doing this.")
+{'anger': 0.0077220847, 'disgust': 0.003676009, 'fear': 0.010297636, 'joy': 0.9540273, 'sadness': 0.022774843, 'dominant_emotion': 'joy'}
+>>>
+
+Expected: dominant_emotion = 'joy'  ✓
+
+--- NOTE ---
+This output must be captured from the IBM Skills Network Theia Lab environment.
+Run the commands above there and paste the actual terminal output here.

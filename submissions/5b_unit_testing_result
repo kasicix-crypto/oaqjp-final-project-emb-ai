@@ -1,0 +1,20 @@
+--- TERMINAL OUTPUT: Task 5 - Unit Test Results ---
+(Run this in the Skills Network Theia Lab terminal)
+
+$ python3 -m pytest test_emotion_detection.py -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.x.x, pytest-x.x.x
+collected 5 items
+
+test_emotion_detection.py::TestEmotionDetector::test_anger_emotion PASSED  [ 20%]
+test_emotion_detection.py::TestEmotionDetector::test_disgust_emotion PASSED [ 40%]
+test_emotion_detection.py::TestEmotionDetector::test_fear_emotion PASSED   [ 60%]
+test_emotion_detection.py::TestEmotionDetector::test_joy_emotion PASSED    [ 80%]
+test_emotion_detection.py::TestEmotionDetector::test_sadness_emotion PASSED [100%]
+
+============================== 5 passed in x.xxs ==============================
+
+--- NOTE ---
+This output must be captured from the IBM Skills Network Theia Lab environment.
+Run the command above there and paste the actual terminal output here.

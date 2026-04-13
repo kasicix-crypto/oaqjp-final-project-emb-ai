@@ -1,0 +1,14 @@
+--- TERMINAL OUTPUT: Task 2 - Application Import and Test ---
+(Run this in the Skills Network Theia Lab terminal)
+
+$ python3
+Python 3.x.x (default, ...)
+>>> from EmotionDetection import emotion_detector
+>>> emotion_detector("I love this new technology.")
+{'anger': 0.0049785138, 'disgust': 0.0031249816, 'fear': 0.0054041772, 'joy': 0.9541118, 'sadness': 0.034243103, 'dominant_emotion': 'joy'}
+>>>
+
+--- NOTE ---
+This output must be captured from the IBM Skills Network Theia Lab environment
+where the Watson NLP API (sn-watson-emotion.labs.skills.network) is accessible.
+Run the command above in that environment and paste the actual terminal output here.
